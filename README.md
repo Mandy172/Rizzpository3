@@ -1,41 +1,20 @@
-# APRILIA RSV4 // ANATOMY (RSV4 FACTORY)
-### An immersive 3D WebGL scroll experience built for the Aprilia RSV4 1100 Factory.
+# Motorcycle Anatomy
 
-> Unofficial fan project · Not affiliated with Aprilia Racing S.r.l. or Piaggio & C. S.p.A.
+A 3D scroll tour of a motorcycle. Scroll through ten systems, from engine to brakes, while the camera moves to each part and the engine sound follows your speed.
 
----
+![The finale view: a red and black motorcycle in a dark studio above the words 10 systems, one machine](docs/images/overview.png)
 
-## What is this?
+> Unofficial fan project about the Aprilia RS 457. Not affiliated with Aprilia Racing S.r.l. or Piaggio & C. S.p.A. The bike on screen is a generic model, not an RS 457.
 
-Scroll through every component that makes the RSV4 Factory the most sophisticated production superbike on the planet. Ten parts, ten sections, one bike — all in real-time 3D tech-brutalist telemetry aesthetics.
+## Why it is interesting
 
----
+- **The camera is driven by scroll.** Keyframes ease the view from part to part, and each part's 3D position is projected back to the screen so labels stay attached.
+- **The sound reacts.** Scroll velocity changes the pitch, filter and volume of a crossfaded engine loop.
+- **You can inspect it.** There is an X-ray mode, a 360 degree view, colour liveries and keyboard shortcuts.
 
-## Tech Stack
+## Run it
 
-| Layer | Tools |
-|-------|-------|
-| 3D | Three.js, React Three Fiber, Drei, Postprocessing |
-| Scroll | Lenis smooth scroll + GSAP ScrollTrigger |
-| State | Zustand |
-| Framework | React 18 + Vite |
-| Styling | Tailwind CSS |
-| Fonts | Anton, JetBrains Mono, Space Grotesk |
-
----
-
-## Team & Folder Ownership
-
-| Path | Owner | Description |
-|------|-------|-------------|
-| `src/three/` | **Sujay** | 3D Canvas, WebGL model loading, explode system, scroll choreography, camera rig, shaders, studio scene, postprocessing |
-| `src/sections/`, `src/styles/` | **Manas** | DOM overlay sections, typography reveals, telemetry UI, layout styling |
-| `src/hud/`, `src/data/`, `public/` | **Kritagya** | Technical HUD overlays, parts database, telemetry metrics, static 3D assets |
-| `src/store/scroll.js` | **Shared Contract** | Shared Zustand state store (progress, velocity, activePartId, hoveredPart, activePartScreenPos, modelReady, muted, lowPower) |
-
----
-
-## Getting Started
+Needs Node.js.
 
 ```bash
 npm install
@@ -43,23 +22,30 @@ npm run dev          # http://localhost:5173
 npm run build        # production bundle
 ```
 
-## Arcade Drive Mode (RS 660)
+The repository holds large 3D files, so the first clone takes a while.
 
-Open `/drive` in the running app, or use the **RS 660 DRIVE** link on the anatomy page. The driving scene expects a model at `public/models/aprilia-rs660.glb`. The [linked Sketchfab model](https://sketchfab.com/3d-models/aprilia-rs-660-2024-9c150ae84c364ffcb09778bec610d17e) is not marked downloadable; obtain its GLB from the creator or an authorized purchase and confirm the license before adding it. Record the creator and license in `src/drive/Drive.jsx` before publishing. Controls: **WASD** or the **arrow keys**.
+## How it is built
 
----
+| Path | What is there | Owner |
+|---|---|---|
+| `src/three/` | Canvas, model loading, camera, studio and effects | Sujay |
+| `src/sections/`, `src/styles/` | Page sections, type and layout | Manas |
+| `src/hud/`, `src/data/`, `public/` | HUD, parts data and static files | Kritagya |
+| `src/audio/` | Scroll-reactive engine sound | Manas |
+| `src/store/` | Shared state between the 3D scene and the page | Shared |
 
-## Data Sources & Credits
+React 18, Vite, Three.js with React Three Fiber, GSAP, Lenis, Zustand and Tailwind CSS.
 
-All Aprilia RSV4 specifications are sourced from:
-- [aprilia.com/en_EN/bikes/rsv4/rsv4-factory/](https://www.aprilia.com/en_EN/bikes/rsv4/rsv4-factory/)
-- Cross-referenced with motorcyclespecs.co.za and motorcycle.com
-- 3D Model Author & Procedural Geometry: Sujay & Open Engineering Assets.
+## Status and limits
 
----
+- Prototype with no automated tests.
+- The title on the opening screen does not appear, because its reveal animation does not finish.
+- The scene lighting loads from a third-party server. If that fails, a fallback replaces the 3D view.
+- `/drive` is unfinished. It needs a motorcycle model that is not included, at `public/models/aprilia-rs660.glb`.
 
-## Disclaimer
+## Credits and licenses
 
-This is an **unofficial fan project** created for educational and creative purposes.  
-Not affiliated with, endorsed by, or sponsored by **Aprilia Racing S.r.l.** or **Piaggio & C. S.p.A.**  
-All trademarks, brand names, and product names are the property of their respective owners.
+- **3D model:** CGC Motorcycle (Scythe) by KuhnIndustries, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Non-commercial use only. See [the asset notes](assets/blender/README-CGC-Motorcycle.md).
+- **Engine sound:** see [the audio sources](public/audio/SOURCES.md).
+- **Specifications:** RS 457 figures in `src/data/` cite [Aprilia's RS 457 page](https://www.aprilia.com/en_EN/models/rs-457/).
+- The code has no license yet. Aprilia names and trademarks belong to their owners.
